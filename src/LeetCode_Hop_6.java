@@ -49,9 +49,9 @@ public class LeetCode_Hop_6 {
         List<List<Integer>> result = new ArrayList<>();
         Arrays.sort(nums);
         for (int i = 0; i < nums.length; i++) {
-            if(nums[i] > 0)
+            if (nums[i] > 0)
                 break;
-            if(i > 0 && nums[i - 1] == nums[i]){
+            if (i > 0 && nums[i - 1] == nums[i]) {
                 continue;
             }
             int n = -nums[i], left = i + 1, right = nums.length - 1;
@@ -74,7 +74,7 @@ public class LeetCode_Hop_6 {
                     left++;
                     while (left < right && nums[left - 1] == nums[left])
                         left++;
-                }else {
+                } else {
                     right--;
                     while (left < right && nums[right + 1] == nums[right])
                         right--;
@@ -85,7 +85,7 @@ public class LeetCode_Hop_6 {
     }
 
     static void main() {
-        int[] nums = {0,1,1};
+        int[] nums = {0, 1, 1};
         System.out.println(new LeetCode_Hop_6().threeSum(nums));
     }
 }

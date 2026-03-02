@@ -38,6 +38,7 @@ public class LeetCode_Hop_1 {
         }
         return null;
     }
+
     public static void main(String[] args) {
         LeetCode_Hop_1 demo = new LeetCode_Hop_1();
         int[] nums = {2, 7, 11, 15};

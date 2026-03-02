@@ -22,19 +22,19 @@
  * <p>
  * 提示：
  *
- *<li> n == height.length</li>
- *<li>2 <= n <= 105</li>
- *<li>0 <= height[i] <= 104</li>
+ * <li> n == height.length</li>
+ * <li>2 <= n <= 105</li>
+ * <li>0 <= height[i] <= 104</li>
  */
 public class LeetCode_Hop_5 {
     public int maxArea(int[] height) {
-        int left = 0,right = height.length - 1,max = 0;
-        while (left != right){
-            int s = (right - left)*Math.min(height[left],height[right]);
-            if(s > max)
+        int left = 0, right = height.length - 1, max = 0;
+        while (left != right) {
+            int s = (right - left) * Math.min(height[left], height[right]);
+            if (s > max)
                 max = s;
 
-            if(height[left] < height[right])
+            if (height[left] < height[right])
                 left++;
             else
                 right--;
@@ -43,7 +43,7 @@ public class LeetCode_Hop_5 {
     }
 
     static void main() {
-        int[] height = {1,8,6,2,5,4,8,3,7};
+        int[] height = {1, 8, 6, 2, 5, 4, 8, 3, 7};
         System.out.println(new LeetCode_Hop_5().maxArea(height));
     }
 }

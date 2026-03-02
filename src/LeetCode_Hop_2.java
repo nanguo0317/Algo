@@ -39,8 +39,8 @@ import java.util.*;
 public class LeetCode_Hop_2 {
     //额，我在tm干什么......
     public List<List<String>> groupAnagrams1(String[] strs) {
-        int[] primeNumber = {2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101};
-        Map<BigInteger,List<String>> hashMap = new HashMap<>();
+        int[] primeNumber = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101};
+        Map<BigInteger, List<String>> hashMap = new HashMap<>();
         for (String str : strs) {
             BigInteger i = new BigInteger("1");
             for (char c : str.toCharArray()) {
@@ -53,6 +53,7 @@ public class LeetCode_Hop_2 {
         }
         return new ArrayList<>(hashMap.values());
     }
+
     //常规算法
     public List<List<String>> groupAnagrams2(String[] strs) {
         Map<String, List<String>> map = new HashMap<>();
@@ -67,6 +68,7 @@ public class LeetCode_Hop_2 {
         }
         return new ArrayList<>(map.values());
     }
+
     public static void main(String[] args) {
         LeetCode_Hop_2 demo = new LeetCode_Hop_2();
         String[] strs = {"eat", "tea", "tan", "ate", "nat", "bat"};
