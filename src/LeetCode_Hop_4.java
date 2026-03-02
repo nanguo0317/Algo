@@ -24,22 +24,14 @@ import java.util.Arrays;
  * </ul>
  */
 public class LeetCode_Hop_4 {
-    public void moveZeroes(int[] nums) {
-        if(nums.length == 1){
+    public void moveZeroes1(int[] nums) {
+        if (nums.length == 1) {
             System.out.println(Arrays.toString(nums));
             return;
         }
-        int a=0;
-        while (true){
-            while (nums[a] != 0){
-                a++;
-                if(a == nums.length - 1) {
-                    System.out.println(Arrays.toString(nums));
-                    return;
-                }
-            }
-            int b = a + 1;
-            while (nums[b] == 0){
+        int a = 0, b = 0;
+        while (true) {
+            while (nums[b] == 0) {
                 b++;
                 if(b == nums.length) {
                     System.out.println(Arrays.toString(nums));
@@ -50,16 +42,35 @@ public class LeetCode_Hop_4 {
             nums[a] = nums[b];
             nums[b] = c;
             a++;
-            if(a == nums.length - 1) {
+            b++;
+            if(b == nums.length) {
                 System.out.println(Arrays.toString(nums));
                 return;
             }
         }
     }
+    public void moveZeroes(int[] nums) {
+        if (nums == null || nums.length == 0) {
+            return;
+        }
+        // 慢指针：记录下一个非零元素应该放置的位置
+        int nonZeroIndex = 0;
+        // 快指针遍历数组：将所有非零元素移动到数组前部
+        for (int i = 0; i < nums.length; i++) {
+            if (nums[i] != 0) {
+                nums[nonZeroIndex] = nums[i];
+                nonZeroIndex++;
+            }
+        }
+        // 将慢指针之后的所有位置填充为 0
+        for (int i = nonZeroIndex; i < nums.length; i++) {
+            nums[i] = 0;
+        }
+    }
 
     static void main() {
         LeetCode_Hop_4 leetCodeHop4 = new LeetCode_Hop_4();
-        int[] nums = {0,1};
+        int[] nums = {0,1,0,3,12};
         leetCodeHop4.moveZeroes(nums);
     }
 }
