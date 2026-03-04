@@ -1,5 +1,6 @@
+package 子串;
+
 import java.util.HashMap;
-import java.util.HashSet;
 
 /**
  * 给你一个整数数组 nums 和一个整数 k ，请你统计并返回 该数组中和为 k 的子数组的个数 。
@@ -25,7 +26,7 @@ import java.util.HashSet;
  * <li>-10^7 <= k <= 10^7</li>
  * </ul>
  */
-public class LeetCode_Hop_9 {
+public class LeetCode_Hop_10 {
     public int subarraySum(int[] nums, int k) {
         HashMap<Integer,Integer> hashMap = new HashMap<>();
         int count = 0;
@@ -50,6 +51,6 @@ public class LeetCode_Hop_9 {
     static void main() {
         int[] nums = {1,-1,0};
         int k = 0;
-        System.out.println(new LeetCode_Hop_9().subarraySum(nums, k));
+        System.out.println(new LeetCode_Hop_10().subarraySum(nums, k));
     }
 }

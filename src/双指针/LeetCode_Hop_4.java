@@ -1,3 +1,5 @@
+package 双指针;
+
 import java.util.Arrays;
 
 /**
