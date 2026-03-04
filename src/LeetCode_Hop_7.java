@@ -27,26 +27,28 @@ public class LeetCode_Hop_7 {
             return 0;
         int count = 0;
         int l = 0, r = height.length - 1;
+        int lmax = l, rmax = r;
+
         while (l < r && height[l + 1] >= height[l]) l++;
         while (l < r && height[r - 1] >= height[r]) r--;
-        int lmax = l, rmax = r;
+
         while (l < r) {
-            if(height[l] <= height[r]){
+            if (height[l] <= height[r]) {
                 l++;
                 while (l < r && height[l] <= height[lmax]) l++;
                 int a = height[lmax];
                 for (lmax++; lmax < l; lmax++) {
                     int diff = a - height[lmax];
-                    if (diff>0)
+                    if (diff > 0)
                         count += diff;
                 }
-            }else {
+            } else {
                 r--;
                 while (l < r && height[r] <= height[rmax]) r--;
                 int a = height[rmax];
                 for (rmax--; rmax > r; rmax--) {
                     int diff = a - height[rmax];
-                    if (diff>0)
+                    if (diff > 0)
                         count += diff;
                 }
             }
@@ -56,7 +58,7 @@ public class LeetCode_Hop_7 {
     }
 
     static void main() {
-        int[] height = {4,2,0,3,2,5};
+        int[] height = {4, 2, 0, 3, 2, 5};
         System.out.println(new LeetCode_Hop_7().trap(height));
     }
 }
