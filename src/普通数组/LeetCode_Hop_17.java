@@ -35,7 +35,15 @@ package 普通数组;
 public class LeetCode_Hop_17 {
     public int firstMissingPositive(int[] nums) {
         for (int i = 0; i < nums.length; i++) {
-            exchange(nums, nums[i]);
+            int num = nums[i];
+            while (true) {
+                if (num < 1 || num > nums.length || num == nums[num - 1]) {
+                    break;
+                }
+                int k = nums[num - 1];
+                nums[num - 1] = num;
+                num = k;
+            }
         }
         for (int i = 0; i < nums.length; i++) {
             if (nums[i] != i + 1)
@@ -43,18 +51,6 @@ public class LeetCode_Hop_17 {
         }
         return nums.length + 1;
     }
-
-    private void exchange(int[] nums, int num) {
-        while (true) {
-            if (num < 1 || num > nums.length || num == nums[num - 1]) {
-                return;
-            }
-            int k = nums[num - 1];
-            nums[num - 1] = num;
-            num = k;
-        }
-    }
-
     static void main() {
         int[] nums = {3,4,-1,1};
         System.out.println(new LeetCode_Hop_17().firstMissingPositive(nums));
