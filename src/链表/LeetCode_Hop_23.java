@@ -2,8 +2,6 @@ package 链表;
 
 //206. 反转链表
 public class LeetCode_Hop_23 {
-
-
     public static class ListNode {
         int val;
         ListNode next;
@@ -37,9 +35,5 @@ public class LeetCode_Hop_23 {
         }
         p2.next = p1;
         return p2;
-    }
-
-    static void main() {
-
     }
 }
